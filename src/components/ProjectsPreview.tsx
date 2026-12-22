@@ -12,6 +12,7 @@ const projects = [
       "A web-based accounting and inventory management system designed to help small businesses manage products, suppliers, purchases, sales, and financial reporting.",
     technologies: ["Laravel", "PHP", "MySQL", "Tailwind CSS"],
     type: "Web Application",
+    image: "/images/projects/MAKO.png"
   },
   {
     slug : "abss-accounting-training",
@@ -23,6 +24,7 @@ const projects = [
       "A practical accounting training project introducing students to accounting concepts, ABSS software, and transaction-based case studies.",
     technologies: ["ABSS", "Accounting", "Case Study"],
     type: "Training Project",
+    image: "/images/projects/ABSS.jpeg"
   },
   {
     slug: "nyireng-ngezuee",
@@ -39,6 +41,8 @@ const projects = [
       "Sales",
     ],
     type: "Business Project",
+    image: "/images/projects/NGEZUEE.jpeg"
+     
   },
 ];
 
@@ -157,7 +161,17 @@ export default function ProjectsPreview() {
                 {/* Project Visual */}
                 <div className="relative min-h-[240px] overflow-hidden bg-[#0B1220] lg:min-h-full">
 
-                  {/* Grid */}
+                  {/* Project Image */}
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+
+                  {/* Dark Overlay */}
+                  <div className="absolute inset-0 bg-[#0B1220]/65 transition duration-300 group-hover:bg-[#0B1220]/45" />
+
+                  {/* Grid Overlay */}
                   <div
                     className="absolute inset-0 opacity-20"
                     style={{
@@ -170,14 +184,14 @@ export default function ProjectsPreview() {
                   />
 
                   {/* Decorative Circle */}
-                  <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full border border-[#2563EB]/30" />
-                  <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full border border-[#2563EB]/20" />
+                  <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full border border-[#2563EB]/50" />
+                  <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full border border-[#2563EB]/30" />
 
-                  {/* Center */}
-                  <div className="absolute inset-0 flex items-center justify-center">
+                  {/* Center Project Information */}
+                  <div className="absolute inset-0 z-10 flex items-center justify-center">
                     <div className="text-center">
 
-                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#64748B]">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#CBD5E1]">
                         Project
                       </p>
 
@@ -187,7 +201,7 @@ export default function ProjectsPreview() {
 
                       <div className="mx-auto mt-4 h-px w-10 bg-[#2563EB]" />
 
-                      <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-[#94A3B8]">
+                      <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-[#E2E8F0]">
                         {project.type}
                       </p>
 
@@ -195,7 +209,7 @@ export default function ProjectsPreview() {
                   </div>
 
                   {/* Arrow */}
-                  <div className="absolute bottom-6 right-6 flex h-11 w-11 items-center justify-center border border-white/20 text-white transition duration-300 group-hover:border-[#2563EB] group-hover:bg-[#2563EB]">
+                  <div className="absolute bottom-6 right-6 z-20 flex h-11 w-11 items-center justify-center border border-white/30 text-white transition duration-300 group-hover:border-[#2563EB] group-hover:bg-[#2563EB]">
                     <ArrowUpRight
                       size={18}
                       strokeWidth={1.7}
