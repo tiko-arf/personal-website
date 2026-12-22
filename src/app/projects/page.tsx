@@ -5,7 +5,7 @@ import projects from "@/data/projects";
 export default function ProjectsPage() {
 
 const projectImages: Record<string, string> = {
-  mako : "/images/projects/mako.png",
+  mako : "/images/projects/MAKO.png",
   "abss-accounting-training": "/images/projects/ABSS.jpeg",
   "nyireng-ngezuee" : "/images/projects/NGEZUEE.jpeg"
 };
