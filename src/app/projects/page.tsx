@@ -3,6 +3,13 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import projects from "@/data/projects";
 
 export default function ProjectsPage() {
+
+const projectImages: Record<string, string> = {
+  mako : "/images/projects/mako.png",
+  "abss-accounting-training": "/images/projects/ABSS.jpeg",
+  "nyireng-ngezuee" : "/images/projects/NGEZUEE.jpeg"
+};
+
   return (
     <main className="min-h-screen bg-[#F5F6F8] text-[#0B1220]">
       {/* Header */}
@@ -173,41 +180,43 @@ export default function ProjectsPage() {
                       </div>
                     </div>
 
+                    
                     {/* Visual */}
                     <div className="relative min-h-[260px] overflow-hidden bg-[#0B1220]">
-                      {/* Grid */}
-                      <div
-                        className="absolute inset-0 opacity-20"
-                        style={{
-                          backgroundImage:
-                            "linear-gradient(#FFFFFF 1px, transparent 1px), linear-gradient(90deg, #FFFFFF 1px, transparent 1px)",
-                          backgroundSize: "32px 32px",
-                        }}
-                      />
 
-                      {/* Decorative circles */}
-                      <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full border border-[#2563EB]/30" />
+                      {/* Project Image */}
+                      {projectImages[project.slug] && (
+                        <img
+                          src={projectImages[project.slug]}
+                          alt={`${project.title} project`}
+                          className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        />
+                      )}
 
-                      <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full border border-[#2563EB]/20" />
+                      {/* Dark Overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220]/80 via-[#0B1220]/20 to-transparent" />
 
-                      <div className="absolute -bottom-24 -left-24 h-56 w-56 rounded-full border border-white/10" />
+                      {/* Left Gradient */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-[#0B1220]/40 via-transparent to-transparent" />
 
-                      {/* Center */}
+                      {/* Project Number */}
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="text-center">
-                          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#64748B]">
+
+                          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/70">
                             Project
                           </p>
 
-                          <p className="mt-2 text-7xl font-bold tracking-[-0.06em] text-white">
+                          <p className="mt-2 text-7xl font-bold tracking-[-0.06em] text-white drop-shadow-lg">
                             {project.number}
                           </p>
 
                           <div className="mx-auto mt-5 h-px w-10 bg-[#2563EB]" />
 
-                          <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.2em] text-[#94A3B8]">
+                          <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.2em] text-white/80">
                             {project.year}
                           </p>
+
                         </div>
                       </div>
 
