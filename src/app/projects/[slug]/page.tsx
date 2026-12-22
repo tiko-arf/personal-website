@@ -57,7 +57,7 @@ export default async function ProjectDetail({
 
         {/* Background Project Image */}
         {projectImages[project.slug] && (
-          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[65%] lg:block">
+          <div className="pointer-events-none absolute inset-y-0 right-0 block w-full opacity-25 lg:w-[65%] lg:opacity-100">
 
             <img
               src={projectImages[project.slug]}
