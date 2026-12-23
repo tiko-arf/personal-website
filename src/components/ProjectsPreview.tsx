@@ -1,50 +1,19 @@
 
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import projects from "@/data/projects";
 
-const projects = [
-  {
-    slug : "mako",
-    number: "01",
-    category: "Accounting Information System",
-    title: "MAKO",
-    subtitle: "Manajemen Toko",
-    description:
-      "A web-based accounting and inventory management system designed to help small businesses manage products, suppliers, purchases, sales, and financial reporting.",
-    technologies: ["Laravel", "PHP", "MySQL", "Tailwind CSS"],
-    type: "Web Application",
-    image: "/images/projects/MAKO.png"
-  },
-  {
-    slug : "abss-accounting-training",
-    number: "02",
-    category: "Accounting Education",
-    title: "ABSS Trainer",
-    subtitle: "Accounting Case Study",
-    description:
-      "A practical accounting training project introducing students to accounting concepts, ABSS software, and transaction-based case studies.",
-    technologies: ["ABSS", "Accounting", "Case Study"],
-    type: "Training Project",
-    image: "/images/projects/ABSS.jpeg"
-  },
-  {
-    slug: "nyireng-ngezuee",
-    number: "03",
-    category: "Entrepreneurship",
-    title: "NYIRENG NGEZUEE",
-    subtitle: "UMKM Food Business Project",
-    description:
-      "A group entrepreneurship project focused on developing a small food business through Business Model Canvas planning, product production, and direct sales of cheese-sauce cireng and pudding.",
-    technologies: [
-      "Business Model Canvas",
-      "Product Development",
-      "Production",
-      "Sales",
-    ],
-    type: "Business Project",
-    image: "/images/projects/NGEZUEE.jpeg"
-     
-  },
-];
+const projectImages: Record<string, string> = {
+  mako: "/images/projects/MAKO.png",
+  "abss-accounting-training": "/images/projects/ABSS.jpeg",
+  "nyireng-ngezuee": "/images/projects/NGEZUEE.jpeg",
+};
+
+const previewProjects = [
+  projects.find((project) => project.slug === "mako"),
+  projects.find((project) => project.slug === "nyireng-ngezuee"),
+  projects.find((project) => project.slug === "abss-accounting-training"),
+].filter((project) => project !== undefined);
 
 export default function ProjectsPreview() {
   return (
@@ -67,7 +36,7 @@ export default function ProjectsPreview() {
             </div>
 
             <p className="mt-4 font-mono text-xs text-[#94A3B8]">
-              02 / 04
+              01 / 03
             </p>
           </div>
 
@@ -91,135 +60,122 @@ export default function ProjectsPreview() {
         {/* Projects */}
         <div className="mt-20 space-y-5">
 
-          {projects.map((project) => (
-            <article
-              
-              key={project.number}
-              className="group relative overflow-hidden border border-[#CBD5E1] bg-white transition duration-300 hover:border-[#2563EB]"
+          {previewProjects.map((project, index) => (
+            <Link
+              key={project.slug}
+              href={`/projects/${project.slug}`}
+              className="group block"
             >
-              <div className="grid lg:grid-cols-[120px_1fr_280px]">
+              <article className="overflow-hidden border border-[#CBD5E1] bg-white transition duration-300 hover:border-[#2563EB]">
+                <div className="grid lg:grid-cols-[110px_1fr_300px]">
 
-                {/* Number */}
-                <div className="hidden border-r border-[#E2E8F0] p-8 lg:block">
-                  <span className="font-mono text-sm text-[#94A3B8]">
-                    {project.number}
-                  </span>
-                </div>
-
-                {/* Main Content */}
-                <div className="p-7 sm:p-9 lg:p-10">
-
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2563EB]">
-                      {project.category}
-                    </span>
-
-                    <span className="h-1 w-1 rounded-full bg-[#CBD5E1]" />
-
-                    <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#94A3B8]">
-                      {project.type}
+                  {/* Number */}
+                  <div className="hidden border-r border-[#E2E8F0] p-8 lg:block">
+                    <span className="font-mono text-sm text-[#94A3B8]">
+                      {(index + 1).toString().padStart(2, "0")}
                     </span>
                   </div>
 
-                  <div className="mt-5 flex items-start justify-between gap-6">
-
-                    <div>
-                      <h3 className="text-4xl font-bold tracking-[-0.04em] text-[#0B1220] sm:text-5xl">
-                        {project.title}
-                      </h3>
-
-                      <p className="mt-1 text-sm font-medium text-[#64748B]">
-                        {project.subtitle}
-                      </p>
-                    </div>
-
-                    {/* Mobile number */}
-                    <span className="font-mono text-xs text-[#94A3B8] lg:hidden">
-                      {project.number}
-                    </span>
-
-                  </div>
-
-                  <p className="mt-6 max-w-2xl text-sm leading-7 text-[#64748B] sm:text-base">
-                    {project.description}
-                  </p>
-
-                  {/* Technologies */}
-                  <div className="mt-7 flex flex-wrap gap-2">
-                    {project.technologies.map((technology) => (
-                      <span
-                        key={technology}
-                        className="border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[#64748B]"
-                      >
-                        {technology}
+                  {/* Content */}
+                  <div className="p-7 sm:p-9 lg:p-10">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2563EB]">
+                        {project.category}
                       </span>
-                    ))}
-                  </div>
 
-                </div>
+                      <span className="h-1 w-1 rounded-full bg-[#CBD5E1]" />
 
-                {/* Project Visual */}
-                <div className="relative min-h-[240px] overflow-hidden bg-[#0B1220] lg:min-h-full">
-
-                  {/* Project Image */}
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-
-                  {/* Dark Overlay */}
-                  <div className="absolute inset-0 bg-[#0B1220]/65 transition duration-300 group-hover:bg-[#0B1220]/45" />
-
-                  {/* Grid Overlay */}
-                  <div
-                    className="absolute inset-0 opacity-20"
-                    style={{
-                      backgroundImage: `
-                        linear-gradient(#FFFFFF 1px, transparent 1px),
-                        linear-gradient(90deg, #FFFFFF 1px, transparent 1px)
-                      `,
-                      backgroundSize: "32px 32px",
-                    }}
-                  />
-
-                  {/* Decorative Circle */}
-                  <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full border border-[#2563EB]/50" />
-                  <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full border border-[#2563EB]/30" />
-
-                  {/* Center Project Information */}
-                  <div className="absolute inset-0 z-10 flex items-center justify-center">
-                    <div className="text-center">
-
-                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#CBD5E1]">
-                        Project
-                      </p>
-
-                      <p className="mt-2 text-5xl font-bold tracking-[-0.05em] text-white">
-                        {project.number}
-                      </p>
-
-                      <div className="mx-auto mt-4 h-px w-10 bg-[#2563EB]" />
-
-                      <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-[#E2E8F0]">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
                         {project.type}
-                      </p>
+                      </span>
 
+                      <span className="h-1 w-1 rounded-full bg-[#CBD5E1]" />
+
+                      <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#94A3B8]">
+                        {project.year}
+                      </span>
+                    </div>
+
+                    <div className="mt-6 flex items-start justify-between gap-5">
+                      <div>
+                        <h3 className="text-4xl font-bold tracking-[-0.04em] text-[#0B1220] sm:text-5xl">
+                          {project.title}
+                        </h3>
+
+                        <p className="mt-2 text-sm font-medium text-[#64748B]">
+                          {project.subtitle}
+                        </p>
+                      </div>
+
+                      <span className="font-mono text-xs text-[#94A3B8] lg:hidden">
+                        {(index + 1).toString().padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <p className="mt-6 max-w-2xl text-sm leading-7 text-[#64748B] sm:text-base">
+                      {project.description}
+                    </p>
+
+                    <div className="mt-7 flex flex-wrap gap-2">
+                      {project.technologies.map((technology) => (
+                        <span
+                          key={technology}
+                          className="border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.08em] text-[#64748B]"
+                        >
+                          {technology}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#0B1220] transition group-hover:text-[#2563EB]">
+                      View Project
+                      <ArrowUpRight
+                        size={16}
+                        strokeWidth={1.7}
+                        className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                      />
                     </div>
                   </div>
 
-                  {/* Arrow */}
-                  <div className="absolute bottom-6 right-6 z-20 flex h-11 w-11 items-center justify-center border border-white/30 text-white transition duration-300 group-hover:border-[#2563EB] group-hover:bg-[#2563EB]">
-                    <ArrowUpRight
-                      size={18}
-                      strokeWidth={1.7}
-                    />
+                  {/* Visual */}
+                  <div className="relative min-h-[260px] overflow-hidden bg-[#0B1220]">
+                    {projectImages[project.slug] && (
+                      <img
+                        src={projectImages[project.slug]}
+                        alt={`${project.title} project`}
+                        className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                      />
+                    )}
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220]/80 via-[#0B1220]/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#0B1220]/40 via-transparent to-transparent" />
+
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="text-center">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/70">
+                          Project
+                        </p>
+
+                        <p className="mt-2 text-7xl font-bold tracking-[-0.06em] text-white drop-shadow-lg">
+                          {(index + 1).toString().padStart(2, "0")}
+                        </p>
+
+                        <div className="mx-auto mt-5 h-px w-10 bg-[#2563EB]" />
+
+                        <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.2em] text-white/80">
+                          {project.year}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="absolute bottom-6 right-6 flex h-11 w-11 items-center justify-center border border-white/20 text-white transition duration-300 group-hover:border-[#2563EB] group-hover:bg-[#2563EB]">
+                      <ArrowUpRight size={18} strokeWidth={1.7} />
+                    </div>
                   </div>
 
                 </div>
-
-              </div>
-            </article>
+              </article>
+            </Link>
           ))}
 
         </div>
@@ -232,7 +188,7 @@ export default function ProjectsPreview() {
             I continue building.
           </p>
 
-          <a
+          <Link
             href="/projects"
             className="group flex items-center gap-3 text-sm font-semibold text-[#0B1220] transition hover:text-[#2563EB]"
           >
@@ -243,7 +199,7 @@ export default function ProjectsPreview() {
               strokeWidth={1.7}
               className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
             />
-          </a>
+          </Link>
 
         </div>
 
