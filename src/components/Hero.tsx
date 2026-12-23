@@ -97,13 +97,13 @@ export default function Hero() {
           {/* RIGHT PROFILE VISUAL */}
           {/* ===================================================== */}
 
-          <div className="relative flex min-h-[520px] items-center justify-center lg:min-h-[600px] lg:justify-end">
+          <div className="relative flex w-full min-w-0 min-h-[520px] items-center justify-center lg:min-h-[600px] lg:justify-end">
 
             {/* Blue Glow */}
             <div className="absolute right-0 top-16 h-80 w-80 rounded-full bg-[#2563EB]/10 blur-3xl sm:h-96 sm:w-96" />
 
             {/* Main Portrait Frame */}
-            <div className="relative z-10 h-[500px] w-[340px] overflow-hidden border border-[#CBD5E1] bg-white shadow-[0_20px_60px_rgba(15,23,42,0.08)] sm:h-[550px] sm:w-[380px]">
+            <div className="relative z-10 h-[500px] w-full max-w-[340px] overflow-hidden border border-[#CBD5E1] bg-white shadow-[0_20px_60px_rgba(15,23,42,0.08)] sm:h-[550px] sm:w-[380px]">
 
               {/* Soft Grid Inside Frame */}
               <div
@@ -153,7 +153,7 @@ export default function Hero() {
                 <img
                   src="/images/profile.jpg"
                   alt="Muhamad Tiko Arfa'i"
-                  className="h-[600px] w-auto object-contain sm:h-[650px]"
+                  className="h-[500px] max-w-full w-auto object-contain sm:h-[650px]"
                 />
               </div>
 
